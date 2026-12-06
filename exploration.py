@@ -4,7 +4,9 @@ from news_api import fetch_news
 
 load_dotenv()
 articles = fetch_news()
-print(f"{len(articles)} articles reçus de Finnhub")# %%
+print(f"{len(articles)} articles reçus d’AskNews")
+
+# %%
 from processor import candidate_assets
 
 candidats = []

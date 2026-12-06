@@ -85,9 +85,9 @@ def analyze_news(news, target=None):
 def run_once(connection, max_age_hours=24, limit=5, telegram=None):
     failures = 0
     attempts = saved = already_analyzed = examined = recent = matching = 0
-    logging.info("Récupération des actualités Finnhub (fenêtre de %s h)…", max_age_hours)
+    logging.info("Récupération des actualités AskNews (fenêtre de %s h)…", max_age_hours)
     try:
-        articles = fetch_news()
+        articles = fetch_news(max_age_hours)
     except NewsFetchError as error:
         logging.error("%s", error)
         articles = []
@@ -102,7 +102,7 @@ def run_once(connection, max_age_hours=24, limit=5, telegram=None):
         article_id = article.get("id")
         headline = article.get("headline")
         published = article.get("datetime")
-        if (type(article_id) is not int or not 0 <= article_id <= 2**63 - 1
+        if (type(article_id) is not int or not -2**63 <= article_id <= 2**63 - 1
                 or not isinstance(headline, str) or not headline.strip()
                 or type(published) is not int or not cutoff <= published <= fetched_at):
             continue
@@ -176,7 +176,7 @@ def main():
         parser.error("limits and interval must be positive")
 
     load_dotenv()
-    required = ["FINNHUB_API_KEY", "OPENROUTER_API_KEY"]
+    required = ["ASKNEWS_API_KEY", "OPENROUTER_API_KEY"]
     if args.telegram:
         required.extend(("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"))
     missing = [name for name in required if not os.getenv(name)]

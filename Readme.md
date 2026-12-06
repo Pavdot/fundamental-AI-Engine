@@ -1,6 +1,6 @@
 # Fundamental AI Engine
 
-Collecte d’actualités Finnhub, analyse OpenRouter par actif, validation Pydantic
+Collecte d’actualités AskNews, analyse OpenRouter par actif, validation Pydantic
 et historique SQLite. Filtre initial par mots-clés pour BTCUSDT et XAUUSD.
 Une actualité macroéconomique peut être analysée pour les deux actifs. Le
 modèle peut renvoyer `unknown` si le lien avec un actif est insuffisant.
@@ -14,15 +14,18 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-Configurer `FINNHUB_API_KEY` et `OPENROUTER_API_KEY` dans les variables
+Configurer `ASKNEWS_API_KEY` et `OPENROUTER_API_KEY` dans les variables
 d’environnement ou dans un fichier local `.env`. `OPENROUTER_MODEL` permet
-de changer le modèle demandé (par défaut `openrouter/free`).
+de changer le modèle demandé (par défaut `openrouter/free`). La clé AskNews
+doit avoir le scope `news`.
 
 Par défaut, le moteur examine les actualités des dernières 24 heures et
-lance au plus cinq analyses article-actif par passage. Les options
+lance au plus cinq analyses article-actif par passage. Chaque passage fait
+une recherche AskNews ciblée, avec un maximum de 20 articles par réponse.
+AskNews facture davantage de crédits pour une fenêtre de plus de 48 heures. Les options
 `--max-age-hours`, `--limit` et `--db` permettent d’adapter le lancement.
 Le résultat validé et l’article sont enregistrés ensemble. Un échec
-d’analyse peut être retenté tant que Finnhub retourne encore l’article et
+d’analyse peut être retenté tant qu’AskNews retourne encore l’article et
 qu’il reste dans la fenêtre de fraîcheur. La table historique
 `processed_news` reste consultable dans la base d’origine.
 
