@@ -181,7 +181,7 @@ def main():
     except sqlite3.Error as error:
         logging.error("SQLite: %s", error)
         return 1
-
+print()
 
 if __name__ == "__main__":
     raise SystemExit(main())
