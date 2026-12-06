@@ -28,7 +28,7 @@ def fetch_news(max_age_hours=24):
                 "method": "nl",
                 "hours_back": max_age_hours,
                 "time_filter": "pub_date",
-                "n_articles": 20,
+                "n_articles": 10,
                 "return_type": "dicts",
                 "podcasts": "none",
             },

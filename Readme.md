@@ -21,7 +21,7 @@ doit avoir le scope `news`.
 
 Par défaut, le moteur examine les actualités des dernières 24 heures et
 lance au plus cinq analyses article-actif par passage. Chaque passage fait
-une recherche AskNews ciblée, avec un maximum de 20 articles par réponse.
+une recherche AskNews ciblée, avec un maximum de 10 articles par réponse.
 AskNews facture davantage de crédits pour une fenêtre de plus de 48 heures. Les options
 `--max-age-hours`, `--limit` et `--db` permettent d’adapter le lancement.
 Le résultat validé et l’article sont enregistrés ensemble. Un échec
